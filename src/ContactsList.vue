@@ -5,16 +5,17 @@ import AddContactForm from '@/AddContactForm.vue'
 const isAddContactFormOpen = ref(false)
 const contacts = ref([
   {
-    name: 'John Smith',
+    firstName: 'John',
+    lastName: 'Smith',
     email: 'john@example.com',
     category: 'Junior',
     date: '2023-06-15',
     skills: 'C#, Java',
     profession: 'Support Engineer',
-    haracteristics: '',
   },
   {
-    name: 'Sarah Johnson',
+    firstName: 'Sarah',
+    lastName: 'Johnson',
     email: 'sarah@example.com',
     category: 'Middle',
     date: '2023-06-18',
@@ -22,7 +23,8 @@ const contacts = ref([
     profession: 'Software Developer',
   },
   {
-    name: 'JMichael Brown',
+    firstName: 'JMichael',
+    lastName: 'Brown',
     email: 'michael@example.com',
     category: 'Senior',
     date: '2023-06-20',
@@ -30,6 +32,67 @@ const contacts = ref([
     profession: 'Auto-Tester Engineer',
   },
 ])
+
+// // Modal functionality
+// const modal = document.getElementById('formModal');
+// const newFormBtn = document.getElementById('newFormBtn');
+// const closeBtn = document.querySelector('.close');
+// const cancelBtn = document.getElementById('cancelBtn');
+// const form = document.getElementById('form');
+//
+// // Open modal
+// newFormBtn.addEventListener('click', () => {
+//   modal.style.display = 'flex';
+// });
+//
+// // Close modal
+// closeBtn.addEventListener('click', () => {
+//   modal.style.display = 'none';
+// });
+//
+// cancelBtn.addEventListener('click', () => {
+//   modal.style.display = 'none';
+// });
+//
+// // Close modal when clicking outside
+// window.addEventListener('click', (e) => {
+//   if (e.target === modal) {
+//     modal.style.display = 'none';
+//   }
+// });
+//
+// // Handle form submission
+// form.addEventListener('submit', (e) => {
+//   e.preventDefault();
+//
+//   // Get form data
+//   const formData = new FormData(form);
+//   const data = {};
+//
+//   for (let [key, value] of formData.entries()) {
+//     if (data[key]) {
+//       if (!Array.isArray(data[key])) {
+//         data[key] = [data[key]];
+//       }
+//       data[key].push(value);
+//     } else {
+//       data[key] = value;
+//     }
+//   }
+//
+//   // In a real application, you would send this data to a server
+//   console.log('Form submitted:', data);
+//
+//   // Close modal and reset form
+//   modal.style.display = 'none';
+//   form.reset();
+//
+//   // Show success message or update grid
+//   alert('Form submitted successfully!');
+// });
+//
+// // Set today's date as default
+// document.getElementById('date').valueAsDate = new Date();
 </script>
 
 <template>
@@ -50,7 +113,8 @@ const contacts = ref([
       <div class="grid" id="formsGrid">
         <div class="card" v-for="contact in contacts">
           <h3>{{ contact.profession }}</h3>
-          <p><strong>Name:</strong> {{ contact.name }}</p>
+          <p><strong>Name:</strong> {{ contact.firstName }}</p>
+          <p><strong>Name:</strong> {{ contact.lastName }}</p>
           <p><strong>Email:</strong> {{ contact.email }}</p>
           <p><strong>Date of employment:</strong> {{ contact.date }}</p>
           <p><strong>Category:</strong> {{ contact.category }}</p>
@@ -58,8 +122,9 @@ const contacts = ref([
         </div>
       </div>
     </div>
+
     <div v-if="isAddContactFormOpen">
-      <AddContactForm></AddContactForm>
+      <AddContactForm v-model="isAddContactFormOpen" />
     </div>
   </body>
 </template>
