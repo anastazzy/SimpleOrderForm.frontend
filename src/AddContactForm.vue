@@ -1,5 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue'
+import { vOnClickOutside } from '@vueuse/components'
 
 const isOpen = defineModel()
 const contactForm = reactive({
@@ -20,7 +21,7 @@ function onClose() {
 <template>
   <!-- Modal -->
   <div class="modal">
-    <div class="modal-content">
+    <div class="modal-content" v-on-click-outside="onClose">
       <span class="close" @click="onClose">&times;</span>
       <h2>Create New Contact</h2>
       <form id="form">

@@ -123,9 +123,7 @@ const contacts = ref([
       </div>
     </div>
 
-    <div v-if="isAddContactFormOpen">
-      <AddContactForm v-model="isAddContactFormOpen" />
-    </div>
+    <AddContactForm v-if="isAddContactFormOpen" v-model="isAddContactFormOpen" />
   </body>
 </template>
 
