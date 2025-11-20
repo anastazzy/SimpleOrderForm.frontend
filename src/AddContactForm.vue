@@ -1,8 +1,6 @@
 <script setup>
 import { reactive, ref } from 'vue'
 
-const count = ref(0)
-
 const isOpen = defineModel()
 const contactForm = reactive({
   firstName: '',
@@ -20,7 +18,6 @@ function onClose() {
 </script>
 
 <template>
-  <button @click="count++">Вы нажали на меня {{ count }} раз.</button>
   <!-- Modal -->
   <div class="modal">
     <div class="modal-content">
