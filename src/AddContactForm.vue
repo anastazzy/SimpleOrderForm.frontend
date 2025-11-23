@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { vOnClickOutside } from '@vueuse/components'
+import CheckboxInput from '@/CheckboxInput.vue'
 
 const isOpen = defineModel()
 const contactForm = reactive({
@@ -12,6 +13,15 @@ const contactForm = reactive({
   skills: [],
   profession: '',
 })
+
+const skills = reactive([
+  {
+    label: 'Vue.js',
+    checked: false,
+  },
+  { label: 'ASP.NET', checked: false },
+  { label: 'Postgrtes', checked: true },
+])
 
 function onClose() {
   isOpen.value = false
@@ -53,7 +63,7 @@ function onClose() {
 
         <div class="form-group">
           <label for="category">Category</label>
-          <select id="category" name="category" required>
+          <select id="category" name="category" required v-model="contactForm.category">
             <option value="">Select a category</option>
             <option value="support">Junior</option>
             <option value="feature">Middle</option>
@@ -63,7 +73,7 @@ function onClose() {
 
         <div class="form-group">
           <label for="date">Date</label>
-          <input type="date" id="date" name="date" required />
+          <input type="date" id="date" name="date" required v-model="contactForm.date" />
         </div>
 
         <div class="form-group">
@@ -78,8 +88,13 @@ function onClose() {
               <label for="option2">C#</label>
             </div>
           </div>
-        </div>
 
+          <div class="form-group">
+            <label>Skills 2</label>
+            <CheckboxInput v-model="skills" />
+            {{ skills }}
+          </div>
+        </div>
         <div class="form-group">
           <label>Profession</label>
           <div class="radio-group">
@@ -100,6 +115,8 @@ function onClose() {
 
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+
+          <!-- надо чтобы сохранялись данные формы при выходе и оччищались при отправке -->
           <button type="submit" class="btn btn-primary" @click="() => console.log(contactForm)">
             Save Form
           </button>
